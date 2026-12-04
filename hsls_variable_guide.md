@@ -98,11 +98,81 @@ The public-use version of `X6PHSSTART` recodes the month to July, so it supports
 
 **Recommended starting measures: `X3TGPATOT` for overall achievement and `X1TXMTSCOR` for baseline math performance.** The math score uses a reference mean of 50 and standard deviation of 10. SAT/ACT composite variables exist but are suppressed in this public-use file.
 
+## 6. Race and ethnicity
+
+| Variable | What it measures |
+| --- | --- |
+| `X1RACE` | Baseline student race/ethnicity composite; recommended baseline control |
+| `X2RACE` | Updated race/ethnicity composite incorporating first-follow-up information |
+| `X1HISPANIC` | Baseline Hispanic/Latino/Latina indicator: 0 = no, 1 = yes, -9 = missing |
+
+`X1RACE` combines race and Hispanic ethnicity into mutually exclusive categories:
+
+| Code | Category |
+| --- | --- |
+| 1 | American Indian/Alaska Native, non-Hispanic |
+| 2 | Asian, non-Hispanic |
+| 3 | Black/African-American, non-Hispanic |
+| 4 | Hispanic, no race specified |
+| 5 | Hispanic, race specified |
+| 6 | More than one race, non-Hispanic |
+| 7 | Native Hawaiian/Pacific Islander, non-Hispanic |
+| 8 | White, non-Hispanic |
+| -9 | Missing |
+
+Use categorical indicators in regressions rather than treating these codes as a numeric scale. Categories 4 and 5 can be combined into one Hispanic category if that matches the analysis plan. `X2RACE` uses the same substantive category codes and has no missing cases in the codebook's frequency table; it is an option if using updated demographic information is appropriate. Keep `X1RACE_IM` or `X2RACE_IM` for the chosen wave. Including both the full race/ethnicity indicators and a Hispanic indicator adds redundant information because Hispanic ethnicity is already represented in the composite.
+
+## 7. Gender and recorded sex
+
+| Variable | What it measures | Coding and availability |
+| --- | --- | --- |
+| `X1SEX` | Baseline student's sex composite, drawn from student/parent questionnaires and the school roster | 1 = male, 2 = female, -9 = missing |
+| `X2SEX` | Updated student's sex composite incorporating first-follow-up information | 1 = male, 2 = female; no missing cases in the codebook's frequency table |
+| `X4GENDERID` | Gender identity reported in the 2016 follow-up | Suppressed as -5 in the public-use file |
+
+**Recommended baseline control: `X1SEX`.** Label it as recorded sex in the analysis, following the codebook. It does not measure gender identity. A female indicator can be constructed as 1 when `X1SEX = 2` and 0 when `X1SEX = 1`, leaving missing values missing. Keep `X1SEX_IM` (or `X2SEX_IM` when using the updated measure).
+
+## 8. Household structure
+
+| Variable | What it measures |
+| --- | --- |
+| `X1PARPATTERN` | Baseline household parent/guardian relationship pattern; recommended household structure measure |
+| `X2PARPATTERN` | Corresponding relationship pattern in 2012; check wave-specific category labels before comparing |
+| `X1HHNUMBER`, `X2HHNUMBER` | Total household members in 2009 and 2012 |
+| `X1P1RELATION`, `X1P2RELATION` | Each identified parent/guardian's relationship to the student |
+| `P1MARSTAT`, `P2MARSTAT` | Parent 1's marital status in each wave |
+| `P1SPOUSE` | Whether the baseline respondent has a resident spouse (1), partner (2), or neither (3) |
+| `P1OLDERSIB` | Number of older siblings, including adopted, step-, and foster siblings |
+
+The public-use coding of `X1PARPATTERN` is:
+
+| Code | Household structure |
+| --- | --- |
+| 1 | Two biological/adoptive parents |
+| 2 | Biological/adoptive mother and other guardian |
+| 4 | Biological/adoptive father and other guardian |
+| 6 | Two other guardians |
+| 7 | Biological/adoptive mother only |
+| 8 | Biological/adoptive father only |
+| 9 | Other female guardian only |
+| 10 | Other male guardian only |
+| 11 | Student lives with parent 1/parent 2 less than half the time |
+| -9 | Missing |
+| -8 | Unit nonresponse |
+
+"Other guardian" includes stepparents, foster parents, partners, grandparents, other relatives, and other guardians. The public-use baseline variable combines some categories, so codes 3 and 5 do not appear. Use categorical indicators. If a simpler measure is needed, codes 7–10 identify single-parent/guardian categories, while codes 1, 2, 4, and 6 identify two-parent/guardian categories. Handle code 11 separately; do not automatically classify it as a single-parent household.
+
+**Recommended baseline controls: `X1PARPATTERN` and, if household size is relevant, `X1HHNUMBER`.** In the public-use data, `X1HHNUMBER = 11` means 11 or more members. `X2HHNUMBER` groups two or fewer members as 2 and 11 or more as 11. Keep `X1HHNUMB_IM` or `X2HHNUMB_IM` when using these composites.
+
+Marital status and household composition capture different information: an unmarried parent may live with a partner. The raw `P1HHPARENT` question also has extensive legitimate skips, making `X1PARPATTERN` a more practical starting point for household structure.
+
 ## Suggested initial variable set
 
 | Role | Variables |
 | --- | --- |
 | Family background | `X1FAMINCOME`, `X1PAREDU` |
+| Race/ethnicity and recorded sex | `X1RACE`, `X1SEX` |
+| Household structure and size | `X1PARPATTERN`, `X1HHNUMBER` |
 | Educational beliefs | `X1STUEDEXPCT`, `S1AFFORD`, `S1GETINTOCLG`, `S1WORKING` |
 | Academic performance | `X1TXMTSCOR`, `X3TGPATOT` |
 | Attendance outcome | `X4EVRATNDCLG` |
